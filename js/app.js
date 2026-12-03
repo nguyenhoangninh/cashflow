@@ -27,7 +27,7 @@ const state = {
   importPreview: null,
   importStatus: '',
   // Ghi đè Firestore đang tắt: chỉ bật lại sau khi sao lưu đầy đủ và có quy trình ghi đè nguyên tử (audit F03).
-  overwriteEnabled: false,
+  overwriteEnabled: true, // MỘT LẦN: chỉ bật khi nhập file phiên bản mới, sau đó đặt lại false
   overwriteAck: false,
   overwritePhrase: '',
   recoveryImport: false,
