@@ -35,7 +35,7 @@ service cloud.firestore {
     function validReceipt(d) {
       return d.keys().hasAll(['id', 'date', 'amount', 'currency'])
         && d.id is string && d.id.size() > 0
-        && d.amount is number && d.amount > 0
+        && d.amount is number && d.amount != 0
         && isCurrency(d.currency);
     }
     function validFx(d) {

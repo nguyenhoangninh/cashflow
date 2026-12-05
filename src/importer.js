@@ -101,6 +101,8 @@ export function importWorkbook(XLSX, buffer) {
     const item = plg(`B${r}`);
     const amount = num(plg(`E${r}`));
     if ((item == null || item === '') && amount == null) continue;
+    // Dòng có số/diễn giải nhưng không có loại tiền là dòng rác: bỏ qua, không nhập.
+    if (!txt(plg(`F${r}`))) continue;
     let id = item != null && item !== '' ? txt(item) : `row${r}`;
     if (seenIds.has(id)) id = `${id}-r${r}`;
     seenIds.add(id);

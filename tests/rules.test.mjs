@@ -101,6 +101,14 @@ test('T07: a payment with a negative amount is refused', { skip: SKIP }, async (
   await assertFails(setDoc(doc(db(UID.editor), 'payments', 'P9'), { ...good(), amount: -1 }));
 });
 
+test('T07: a receipt with a negative amount (reversal) is accepted', { skip: SKIP }, async () => {
+  await assertSucceeds(setDoc(doc(db(UID.editor), 'receipts', 'R9'), { id: 'R9', date: '2026-12-01', amount: -85017600, currency: 'VND' }));
+});
+
+test('T07: a receipt with a zero amount is refused', { skip: SKIP }, async () => {
+  await assertFails(setDoc(doc(db(UID.editor), 'receipts', 'R9'), { id: 'R9', date: '2026-12-01', amount: 0, currency: 'VND' }));
+});
+
 test('T07: a payment with an unknown currency is refused', { skip: SKIP }, async () => {
   await assertFails(setDoc(doc(db(UID.editor), 'payments', 'P9'), { ...good(), currency: 'EUR' }));
 });
